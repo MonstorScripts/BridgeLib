@@ -53,10 +53,16 @@ local provider = {
 	OpenInventory = function(...)
 		return exports[RESOURCE_INVENTORY]:OpenInventory(...)
 	end,
-	AddItem = function(...)
-		return exports[RESOURCE_INVENTORY]:AddItem(...)
+	AddItem = function(inv, item, count, metadata, slot, reason)
+		if type(metadata) == 'number' or type(slot) == 'table' then
+			metadata, slot = slot, metadata
+		end
+		return exports[RESOURCE_INVENTORY]:AddItem(inv, item, count or 1, slot or false, metadata or false, reason)
 	end,
-	RemoveItem = function(inv, item, count, slot, reason)
+	RemoveItem = function(inv, item, count, metadata, slot, reason)
+		if type(metadata) == 'number' or type(slot) == 'string' then
+			reason, slot = slot, metadata
+		end
 		count = count or 1
 
 		if slot then
